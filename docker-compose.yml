@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  driftlens:
+    build: .
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./backend/.env
+    environment:
+      - NODE_ENV=production
+      - FRONTEND_URL=https://driftlens.yourdomain.com
+    volumes:
+      - driftlens-data:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  driftlens-data:
